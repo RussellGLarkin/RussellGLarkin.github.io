@@ -1,0 +1,291 @@
+/* ---------------------------------------------------
+   Tokens
+--------------------------------------------------- */
+:root {
+  --navy: #10263B;
+  --navy-deep: #0B1B2B;
+  --steel: #4A6C85;
+  --paper: #F5F4EF;
+  --card: #FFFFFF;
+  --ink: #1E2422;
+  --ink-soft: #4B534F;
+  --gold: #A9812F;
+  --line: #DAD7CC;
+
+  --display: "Space Grotesk", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #E7E4DA;
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--gold);
+  color: #fff;
+}
+
+a {
+  color: var(--steel);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+a:hover { color: var(--gold); }
+
+/* ---------------------------------------------------
+   Sheet frame — page-like surface
+--------------------------------------------------- */
+.sheet {
+  max-width: 820px;
+  margin: 40px auto;
+  background: var(--paper);
+  box-shadow: 0 20px 60px -20px rgba(11, 27, 43, 0.35);
+}
+
+/* ---------------------------------------------------
+   Masthead
+--------------------------------------------------- */
+.masthead {
+  background: var(--navy);
+  background-image:
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color: #F2F1EA;
+  padding: 34px 48px 30px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.masthead-top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.print-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: transparent;
+  color: #F2F1EA;
+  border: 1px solid rgba(242, 241, 234, 0.4);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.print-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.masthead h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 42px;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+
+.role {
+  margin: 0 0 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #C7D2DA;
+  text-transform: uppercase;
+}
+
+.contact-strip {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(242, 241, 234, 0.18);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.contact-strip a { color: #E8E6DD; border-bottom: 1px solid rgba(232,230,221,0.35); }
+.contact-strip a:hover { color: var(--gold); border-color: var(--gold); }
+.contact-strip .dim { color: rgba(232,230,221,0.35); }
+
+/* ---------------------------------------------------
+   Section blocks
+--------------------------------------------------- */
+.block {
+  padding: 30px 48px;
+  border-bottom: 1px solid var(--line);
+}
+.block:last-of-type { border-bottom: none; }
+
+h2 {
+  position: relative;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  height: 3px;
+  background: var(--gold);
+}
+
+.summary {
+  margin: 0;
+  max-width: 90ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------
+   Skills — terminal-chip grid
+--------------------------------------------------- */
+.skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.skills li {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--navy);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+}
+
+/* ---------------------------------------------------
+   Experience / project entries
+--------------------------------------------------- */
+.entry { margin-bottom: 26px; }
+.entry:last-child { margin-bottom: 0; }
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-left: 2px solid var(--gold);
+  padding-left: 14px;
+  margin-bottom: 8px;
+}
+
+.entry-head h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16.5px;
+  color: var(--ink);
+}
+
+.org {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.dates {
+  flex-shrink: 0;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--steel);
+  white-space: nowrap;
+}
+
+.entry ul {
+  margin: 0;
+  padding-left: 32px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.entry li { margin-bottom: 6px; }
+.entry li::marker { color: var(--gold); }
+
+/* ---------------------------------------------------
+   Triptych — certs / education / volunteer
+--------------------------------------------------- */
+.triptych {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.triptych .col h2 { margin-bottom: 14px; }
+
+.entry-lite { margin-bottom: 14px; }
+.entry-lite:last-child { margin-bottom: 0; }
+.entry-lite h3 {
+  margin: 0 0 2px;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.entry-lite .org {
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------
+   Footer
+--------------------------------------------------- */
+.foot {
+  padding: 18px 48px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ---------------------------------------------------
+   Responsive
+--------------------------------------------------- */
+@media (max-width: 720px) {
+  .sheet { margin: 0; }
+  .masthead, .block, .foot { padding-left: 24px; padding-right: 24px; }
+  .masthead h1 { font-size: 32px; }
+  .triptych { grid-template-columns: 1fr; gap: 22px; }
+  .entry-head { flex-direction: column; gap: 4px; }
+}
+
+/* ---------------------------------------------------
+   Print
+--------------------------------------------------- */
+@media print {
+  body { background: #fff; }
+  .sheet { box-shadow: none; margin: 0; max-width: 100%; }
+  .print-btn { display: none; }
+  .masthead, .block, .foot, a, .skills li, .tag {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @page { margin: 0.4in; }
+}
